@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Daily News</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #1a1a1a; }
+  header { background: #b30000; color: #fff; padding: 16px 20px; position: sticky; top: 0; z-index: 10; }
+  header h1 { font-size: 22px; }
+  header p { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+  .bar { max-width: 900px; margin: 14px auto 0; padding: 0 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .bar button { border: 1px solid #b30000; background: #fff; color: #b30000; padding: 8px 14px; border-radius: 20px; font-size: 14px; cursor: pointer; }
+  .bar button.active { background: #b30000; color: #fff; }
+  main { max-width: 900px; margin: 14px auto; padding: 0 14px 40px; }
+  .card { background: #fff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .card a { color: #111; text-decoration: none; font-size: 18px; font-weight: bold; line-height: 1.35; }
+  .card a:hover { color: #b30000; }
+  .meta { font-size: 12px; color: #666; margin-top: 6px; }
+  .desc { font-size: 14px; color: #333; margin-top: 8px; line-height: 1.45; }
+  .msg { text-align: center; padding: 40px 10px; color: #555; }
+</style>
+</head>
+<body>
+<header>
+  <h1>India Daily News</h1>
+  <p id="date"></p>
+</header>
+
+<div class="bar" id="bar"></div>
+<main id="list"><div class="msg">Loading news...</div></main>
+
+<script>
+  var allItems = [];
+  var current = 'All';
+
+  document.getElementById('date').textContent = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(u) ? u : '#';
+  }
+
+  function timeAgo(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return '';
+    var mins = Math.floor((Date.now() - t) / 60000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return mins + ' min ago';
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + ' hr ago';
+    return Math.floor(hrs / 24) + ' day ago';
+  }
+
+  function drawBar(sources) {
+    var bar = document.getElementById('bar');
+    bar.innerHTML = '';
+    ['All'].concat(sources).forEach(function (name) {
+      var b = document.createElement('button');
+      b.textContent = name;
+      if (name === current) b.className = 'active';
+      b.onclick = function () { current = name; drawBar(sources); drawList(); };
+      bar.appendChild(b);
+    });
+  }
+
+  function drawList() {
+    var list = document.getElementById('list');
+    var items = current === 'All' ? allItems : allItems.filter(function (i) { return i.source === current; });
+    if (!items.length) { list.innerHTML = '<div class="msg">No news found.</div>'; return; }
+    list.innerHTML = items.map(function (i) {
+      return '<div class="card">' +
+        '<a href="' + escapeHtml(safeUrl(i.link)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(i.title) + '</a>' +
+        '<div class="meta">' + escapeHtml(i.source) + (i.date ? ' &middot; ' + timeAgo(i.date) : '') + '</div>' +
+        (i.description ? '<div class="desc">' + escapeHtml(i.description) + '</div>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  fetch('/api/news')
+    .then(function (r) { if (!r.ok) throw new Error('bad response'); return r.json(); })
+    .then(function (data) {
+      allItems = data.items || [];
+      var sources = [];
+      allItems.forEach(function (i) { if (sources.indexOf(i.source) === -1) sources.push(i.source); });
+      drawBar(sources);
+      drawList();
+    })
+    .catch(function () {
+      document.getElementById('list').innerHTML = '<div class="msg">Could not load news. Please refresh in a minute.</div>';
+    });
+</script>
+</body>
+</html>
