@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1026">
-<title>India Daily News Quest</title>
+<title>India Daily News</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
@@ -26,53 +26,36 @@
     color: var(--text);
     min-height: 100vh;
   }
+  body.locked { overflow: hidden; }
   h1, h2, h3, .serif { font-family: 'Lora', Georgia, serif; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 14px 60px; }
 
-  .welcome { display: flex; align-items: center; gap: 10px; padding: 14px 0; color: var(--muted); font-size: 14px; }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #e0662a); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(11,16,38,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .topbar .in { max-width: 1000px; margin: 0 auto; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .burger { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; width: 42px; height: 42px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .burger span { display: block; width: 20px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .brand { font-family: 'Lora', serif; font-weight: 700; font-size: 20px; }
+  .brand b { color: var(--gold); }
+  .xpchip { margin-left: auto; font-size: 12px; background: var(--panel); border: 1px solid var(--line); padding: 6px 10px; border-radius: 16px; color: var(--gold); font-weight: 700; }
 
-  .top { display: grid; gap: 12px; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .top { grid-template-columns: 220px 1fr; } }
+  .sub { padding: 14px 0 4px; color: var(--muted); font-size: 13px; }
+
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
 
-  .streak { text-align: center; }
-  .streak .label { font-size: 13px; font-weight: 700; }
-  .streak .sub { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-  .flame { font-size: 40px; }
-  .streak .num { font-size: 34px; font-weight: 700; font-family: 'Lora', serif; }
-  .streak .cap { font-size: 11px; color: var(--muted); }
-
-  .feature h2 { font-size: 20px; line-height: 1.3; }
-  .feature .src { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .feature { margin-top: 10px; }
+  .feature h2 { font-size: 22px; line-height: 1.3; }
+  .feature .src { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px; }
   .feature p { font-size: 14px; color: #b9c1e6; margin: 10px 0 14px; line-height: 1.5; }
-  .gold-btn { display: inline-block; background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #2a1a00; font-weight: 700; padding: 10px 20px; border-radius: 22px; text-decoration: none; font-size: 14px; border: 0; cursor: pointer; }
+  .gold-btn { display: inline-block; background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #2a1a00; font-weight: 700; padding: 10px 20px; border-radius: 22px; text-decoration: none; font-size: 14px; border: 0; cursor: pointer; font-family: inherit; }
 
-  .level { margin-top: 16px; display: grid; gap: 12px; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .level { grid-template-columns: 1fr 1fr; } }
-  .xpline { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
-  .bar { height: 10px; background: #0a1030; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  .fill { height: 100%; background: linear-gradient(90deg, var(--blue), #a5b0ff); border-radius: 6px; transition: width 0.5s; }
-  .fill.gold { background: linear-gradient(90deg, var(--gold2), var(--gold)); }
-
-  .tools { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .tools input { flex: 1; min-width: 160px; background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 11px 14px; border-radius: 22px; font-size: 14px; font-family: inherit; outline: none; }
+  .tools { margin-top: 16px; }
+  .tools input { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 12px 16px; border-radius: 22px; font-size: 14px; font-family: inherit; outline: none; }
   .tools input:focus { border-color: var(--gold); }
-  .tab { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 10px 16px; border-radius: 22px; font-size: 14px; cursor: pointer; font-family: inherit; }
-  .tab.active { background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #2a1a00; border-color: var(--gold); font-weight: 700; }
 
-  .section-title { margin: 22px 0 10px; font-size: 18px; }
-  .chapters { display: grid; gap: 10px; grid-template-columns: 1fr; }
-  @media (min-width: 620px) { .chapters { grid-template-columns: repeat(3, 1fr); } }
-  .chap { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; cursor: pointer; text-align: left; color: var(--text); font-family: inherit; }
-  .chap.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
-  .chap .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
-  .chap .name { font-family: 'Lora', serif; font-weight: 700; }
-  .chap .count { color: var(--muted); font-size: 12px; }
-
+  .section-title { margin: 20px 0 10px; font-size: 18px; }
   .stories { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 8px; }
   @media (min-width: 720px) { .stories { grid-template-columns: 1fr 1fr; } }
-  .story { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; position: relative; }
+  .story { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
   .story.read { opacity: 0.6; }
   .story .tag { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
   .story a { display: block; color: var(--text); text-decoration: none; font-family: 'Lora', serif; font-weight: 700; font-size: 17px; line-height: 1.35; margin: 6px 0; }
@@ -82,50 +65,84 @@
   .save { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 14px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
   .save.on { background: var(--gold); color: #2a1a00; border-color: var(--gold); font-weight: 700; }
   .msg { text-align: center; padding: 40px 10px; color: var(--muted); grid-column: 1 / -1; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--gold); color: #2a1a00; font-weight: 700; padding: 10px 18px; border-radius: 22px; font-size: 14px; transition: transform 0.3s; z-index: 50; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 30; }
+  .overlay.show { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 310px; max-width: 88vw; background: #0d1330; border-right: 1px solid var(--line); transform: translateX(-100%); transition: transform 0.28s; z-index: 40; overflow-y: auto; padding: 18px 16px 40px; }
+  .drawer.show { transform: translateX(0); }
+  .drawer .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .drawer .head h3 { font-size: 18px; }
+  .close { background: none; border: 1px solid var(--line); color: var(--text); width: 34px; height: 34px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+  .drawer .hello { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+  .box .lbl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .row2 { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+  .bar { height: 10px; background: #0a1030; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; background: linear-gradient(90deg, var(--blue), #a5b0ff); border-radius: 6px; transition: width 0.5s; }
+  .fill.gold { background: linear-gradient(90deg, var(--gold2), var(--gold)); }
+  .streakbox { text-align: center; }
+  .streakbox .flame { font-size: 36px; }
+  .streakbox .num { font-family: 'Lora', serif; font-size: 32px; font-weight: 700; }
+  .menuitem { display: block; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 12px; border-radius: 6px; margin-bottom: 8px; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .menuitem.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .menuitem .c { float: right; color: var(--muted); font-size: 12px; }
+  .drawer h4 { font-family: 'Lora', serif; font-size: 15px; margin: 18px 0 8px; color: var(--gold); }
+
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--gold); color: #2a1a00; font-weight: 700; padding: 10px 18px; border-radius: 22px; font-size: 14px; transition: transform 0.3s; z-index: 60; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
 </style>
 </head>
 <body>
+
+<div class="topbar"><div class="in">
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="brand">India <b>Daily</b> News</div>
+  <div class="xpchip" id="chip">Lv 1</div>
+</div></div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="drawer" id="drawer">
+  <div class="head"><h3>Menu</h3><button class="close" id="closeBtn" aria-label="Close menu">&times;</button></div>
+  <div class="hello" id="hello"></div>
+
+  <div class="box streakbox">
+    <div class="lbl" id="streakSub">Read a story to start</div>
+    <div class="flame">&#128293;</div>
+    <div class="num" id="streakNum">0</div>
+    <div class="lbl">Current streak (days)</div>
+  </div>
+
+  <div class="box">
+    <div class="row2"><span id="lvl">Level 1</span><span id="xpTxt">0 / 50 XP</span></div>
+    <div class="bar"><div class="fill gold" id="xpFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="box">
+    <div class="row2"><span>Today's reading goal</span><span id="goalTxt">0 / 5</span></div>
+    <div class="bar"><div class="fill" id="goalFill" style="width:0%"></div></div>
+  </div>
+
+  <h4>Browse</h4>
+  <button class="menuitem active" id="mLatest">Latest news</button>
+  <button class="menuitem" id="mSaved">Saved stories <span class="c" id="savedCount">0</span></button>
+
+  <h4>Chapters</h4>
+  <div id="chapters"></div>
+</div>
+
 <div class="wrap">
-  <div class="welcome"><div class="avatar">&#128240;</div><div id="hello"></div></div>
+  <div class="sub" id="dateLine"></div>
 
-  <div class="top">
-    <div class="panel streak">
-      <div class="label">Read today's news</div>
-      <div class="sub" id="streakSub">Start a new streak</div>
-      <div class="flame">&#128293;</div>
-      <div class="num" id="streakNum">0</div>
-      <div class="cap">Current streak (days)</div>
-    </div>
-    <div class="panel feature" id="feature">
-      <div class="src">Today's top story</div>
-      <h2>Loading the latest news...</h2>
-    </div>
+  <div class="panel feature" id="feature">
+    <div class="src">Top story</div>
+    <h2>Loading the latest news...</h2>
   </div>
 
-  <div class="level">
-    <div class="panel">
-      <div class="xpline"><span id="lvl">Level 1</span><span id="xpTxt">0 / 50 XP</span></div>
-      <div class="bar"><div class="fill gold" id="xpFill" style="width:0%"></div></div>
-    </div>
-    <div class="panel">
-      <div class="xpline"><span>Today's reading goal</span><span id="goalTxt">0 / 5 stories</span></div>
-      <div class="bar"><div class="fill" id="goalFill" style="width:0%"></div></div>
-    </div>
-  </div>
+  <div class="tools"><input id="search" type="search" placeholder="Search headlines..."></div>
 
-  <div class="tools">
-    <input id="search" type="search" placeholder="Search headlines...">
-    <button class="tab active" id="tabAll">All news</button>
-    <button class="tab" id="tabSaved">Saved</button>
-  </div>
-
-  <h3 class="section-title">Chapters</h3>
-  <div class="chapters" id="chapters"></div>
-
-  <h3 class="section-title" id="listTitle">Latest stories</h3>
+  <h3 class="section-title" id="listTitle">Latest news</h3>
   <div class="stories" id="list"><div class="msg">Loading...</div></div>
 
   <footer>Headlines from leading Indian news sources. Tap a story to read it on the publisher's site.</footer>
@@ -183,11 +200,26 @@
     setTimeout(function () { el.className = 'toast'; }, 1800);
   }
 
+  function openMenu() {
+    document.getElementById('drawer').className = 'drawer show';
+    document.getElementById('overlay').className = 'overlay show';
+    document.body.className = 'locked';
+  }
+  function closeMenu() {
+    document.getElementById('drawer').className = 'drawer';
+    document.getElementById('overlay').className = 'overlay';
+    document.body.className = '';
+  }
+  document.getElementById('burger').addEventListener('click', openMenu);
+  document.getElementById('closeBtn').addEventListener('click', closeMenu);
+  document.getElementById('overlay').addEventListener('click', closeMenu);
+
   function greeting() {
     var h = new Date().getHours();
     var g = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
     var d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('hello').textContent = g + '! Here is your news for ' + d + '.';
+    document.getElementById('dateLine').textContent = d;
   }
 
   function levelInfo() {
@@ -199,6 +231,7 @@
   function drawStats() {
     var li = levelInfo();
     document.getElementById('lvl').textContent = 'Level ' + li.lvl;
+    document.getElementById('chip').textContent = 'Lv ' + li.lvl + ' \u00b7 ' + state.xp + ' XP';
     document.getElementById('xpTxt').textContent = li.xp + ' / ' + li.need + ' XP';
     document.getElementById('xpFill').style.width = Math.round(li.xp / li.need * 100) + '%';
     document.getElementById('streakNum').textContent = state.streak;
@@ -206,6 +239,7 @@
     var c = Math.min(state.todayCount, GOAL);
     document.getElementById('goalTxt').textContent = c + ' / ' + GOAL + ' stories';
     document.getElementById('goalFill').style.width = Math.round(c / GOAL * 100) + '%';
+    document.getElementById('savedCount').textContent = Object.keys(state.saved).length;
   }
 
   function markRead(link) {
@@ -231,26 +265,37 @@
 
   function drawChapters() {
     var box = document.getElementById('chapters');
-    var names = ['All'].concat(sourceList());
+    var names = sourceList();
     box.innerHTML = '';
-    names.forEach(function (name, idx) {
-      var items = name === 'All' ? allItems : allItems.filter(function (i) { return i.source === name; });
+    names.forEach(function (name) {
+      var items = allItems.filter(function (i) { return i.source === name; });
       var read = items.filter(function (i) { return state.readLinks[i.link]; }).length;
-      var pct = items.length ? Math.round(read / items.length * 100) : 0;
       var b = document.createElement('button');
-      b.className = 'chap' + (name === current ? ' active' : '');
-      b.innerHTML = '<div class="row"><span class="name">' + (idx + 1) + '. ' + escapeHtml(name) + '</span><span class="count">' + read + ' / ' + items.length + '</span></div>' +
-        '<div class="bar"><div class="fill" style="width:' + pct + '%"></div></div>';
-      b.onclick = function () { current = name; drawChapters(); drawList(); };
+      b.className = 'menuitem' + (view === 'all' && name === current ? ' active' : '');
+      b.innerHTML = escapeHtml(name) + '<span class="c">' + read + ' / ' + items.length + '</span>';
+      b.onclick = function () { view = 'all'; current = name; setActiveMenu(); drawList(); closeMenu(); window.scrollTo(0, 0); };
       box.appendChild(b);
     });
   }
 
+  function setActiveMenu() {
+    document.getElementById('mLatest').className = 'menuitem' + (view === 'all' && current === 'All' ? ' active' : '');
+    document.getElementById('mSaved').className = 'menuitem' + (view === 'saved' ? ' active' : '');
+    drawChapters();
+  }
+
+  document.getElementById('mLatest').addEventListener('click', function () {
+    view = 'all'; current = 'All'; setActiveMenu(); drawList(); closeMenu(); window.scrollTo(0, 0);
+  });
+  document.getElementById('mSaved').addEventListener('click', function () {
+    view = 'saved'; setActiveMenu(); drawList(); closeMenu(); window.scrollTo(0, 0);
+  });
+
   function drawFeature() {
     var f = allItems[0];
     var box = document.getElementById('feature');
-    if (!f) { box.innerHTML = '<div class="src">Today\'s top story</div><h2>No news right now</h2>'; return; }
-    box.innerHTML = '<div class="src">Today\'s top story &middot; ' + escapeHtml(f.source) + '</div>' +
+    if (!f) { box.innerHTML = '<div class="src">Top story</div><h2>No news right now</h2>'; return; }
+    box.innerHTML = '<div class="src">Top story &middot; ' + escapeHtml(f.source) + '</div>' +
       '<h2>' + escapeHtml(f.title) + '</h2>' +
       (f.description ? '<p>' + escapeHtml(f.description) + '</p>' : '<p></p>') +
       '<a class="gold-btn" id="featBtn" href="' + escapeHtml(safeUrl(f.link)) + '" target="_blank" rel="noopener noreferrer">Read Now</a>';
@@ -270,7 +315,7 @@
 
   function drawList() {
     var list = document.getElementById('list');
-    document.getElementById('listTitle').textContent = view === 'saved' ? 'Saved stories' : (current === 'All' ? 'Latest stories' : current);
+    document.getElementById('listTitle').textContent = view === 'saved' ? 'Saved stories' : (current === 'All' ? 'Latest news' : current);
     var items = visibleItems();
     if (!items.length) {
       list.innerHTML = '<div class="msg">' + (view === 'saved' ? 'Nothing saved yet. Tap Save on any story.' : 'No stories found.') + '</div>';
@@ -288,6 +333,7 @@
       d.querySelector('.save').addEventListener('click', function () {
         if (state.saved[i.link]) delete state.saved[i.link]; else state.saved[i.link] = 1;
         save('indiaNewsState', state);
+        drawStats();
         drawList();
       });
       list.appendChild(d);
@@ -295,18 +341,6 @@
   }
 
   document.getElementById('search').addEventListener('input', function (e) { query = e.target.value.trim(); drawList(); });
-  document.getElementById('tabAll').addEventListener('click', function () {
-    view = 'all';
-    this.className = 'tab active';
-    document.getElementById('tabSaved').className = 'tab';
-    drawList();
-  });
-  document.getElementById('tabSaved').addEventListener('click', function () {
-    view = 'saved';
-    this.className = 'tab active';
-    document.getElementById('tabAll').className = 'tab';
-    drawList();
-  });
 
   greeting();
   drawStats();
@@ -321,7 +355,7 @@
     })
     .catch(function () {
       document.getElementById('list').innerHTML = '<div class="msg">Could not load news. Please refresh in a minute.</div>';
-      document.getElementById('feature').innerHTML = '<div class="src">Today\'s top story</div><h2>Could not load news</h2>';
+      document.getElementById('feature').innerHTML = '<div class="src">Top story</div><h2>Could not load news</h2>';
     });
 </script>
 </body>
