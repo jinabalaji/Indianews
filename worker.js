@@ -6,6 +6,8 @@ const FEEDS = [
   { name: 'Hindustan Times', url: 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml' }
 ];
 
+const MODEL = '@cf/meta/llama-3.1-8b-instruct';
+
 function decodeEntities(s) {
   return s
     .replace(/&lt;/g, '<')
@@ -66,15 +68,67 @@ async function loadFeed(feed) {
   }
 }
 
+async function getAllNews() {
+  const lists = await Promise.all(FEEDS.map(loadFeed));
+  const items = lists.flat();
+  items.sort(function (a, b) {
+    return (b.date ? new Date(b.date).getTime() : 0) - (a.date ? new Date(a.date).getTime() : 0);
+  });
+  return items;
+}
+
+function json(obj, status) {
+  return new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+  });
+}
+
+async function handleChat(request, env) {
+  if (request.method !== 'POST') return json({ error: 'Use POST' }, 405);
+  let body;
+  try { body = await request.json(); } catch (e) { return json({ error: 'Bad request' }, 400); }
+
+  const question = String(body.question || '').trim().slice(0, 500);
+  if (!question) return json({ error: 'Please type a question.' }, 400);
+
+  const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
+  const safeHistory = [];
+  for (const h of history) {
+    if (h && (h.role === 'user' || h.role === 'assistant') && typeof h.content === 'string') {
+      safeHistory.push({ role: h.role, content: h.content.slice(0, 600) });
+    }
+  }
+
+  const news = await getAllNews();
+  const headlines = news.slice(0, 25).map(function (n, i) {
+    return (i + 1) + '. [' + n.source + '] ' + n.title + (n.description ? ' - ' + n.description : '');
+  }).join('\n');
+
+  const system = 'You are the friendly news assistant of the India Daily News website. ' +
+    'Answer using the headlines below, which are todays latest Indian news. ' +
+    'Keep answers short, clear and simple, in 2 to 5 sentences. ' +
+    'If the headlines do not contain the answer, say you do not see it in todays headlines and suggest checking the news sources. ' +
+    'Never invent facts. Reply in the same language the user writes in.\n\nTODAYS HEADLINES:\n' + headlines;
+
+  const messages = [{ role: 'system', content: system }].concat(safeHistory).concat([{ role: 'user', content: question }]);
+
+  try {
+    const out = await env.AI.run(MODEL, { messages: messages, max_tokens: 400 });
+    const answer = (out && (out.response || out.result)) || '';
+    if (!answer) return json({ answer: 'Sorry, I could not answer that. Please try again.' });
+    return json({ answer: String(answer).trim() });
+  } catch (e) {
+    return json({ answer: 'The chatbot is busy right now. Please try again in a minute.' });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
     if (url.pathname === '/api/news') {
-      const lists = await Promise.all(FEEDS.map(loadFeed));
-      const items = lists.flat();
-      items.sort(function (a, b) {
-        return (b.date ? new Date(b.date).getTime() : 0) - (a.date ? new Date(a.date).getTime() : 0);
-      });
+      const items = await getAllNews();
       return new Response(JSON.stringify({ items: items }), {
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
@@ -82,6 +136,11 @@ export default {
         }
       });
     }
+
+    if (url.pathname === '/api/chat') {
+      return handleChat(request, env);
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
