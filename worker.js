@@ -6,7 +6,7 @@ const FEEDS = [
   { name: 'Hindustan Times', url: 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml' }
 ];
 
-const MODEL = '@cf/meta/llama-3-8b-instruct';
+const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
 function decodeEntities(s) {
   return s
