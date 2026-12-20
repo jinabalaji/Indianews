@@ -6,7 +6,7 @@ const FEEDS = [
   { name: 'Hindustan Times', url: 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml' }
 ];
 
-const MODEL = '@@cf/meta/llama-3-8b-instruct';
+const MODEL = '@cf/meta/llama-3-8b-instruct';
 
 function decodeEntities(s) {
   return s
@@ -100,6 +100,10 @@ async function handleChat(request, env) {
     }
   }
 
+  if (!env.AI) {
+    return json({ answer: 'DEBUG: the AI binding is missing. Check wrangler.jsonc has the ai section.' });
+  }
+
   const news = await getAllNews();
   const headlines = news.slice(0, 25).map(function (n, i) {
     return (i + 1) + '. [' + n.source + '] ' + n.title + (n.description ? ' - ' + n.description : '');
@@ -115,11 +119,15 @@ async function handleChat(request, env) {
 
   try {
     const out = await env.AI.run(MODEL, { messages: messages, max_tokens: 400 });
-    const answer = (out && (out.response || out.result)) || '';
-    if (!answer) return json({ answer: 'Sorry, I could not answer that. Please try again.' });
+    let answer = '';
+    if (typeof out === 'string') answer = out;
+    else if (out && typeof out.response === 'string') answer = out.response;
+    else if (out && out.result && typeof out.result.response === 'string') answer = out.result.response;
+    else if (out && out.choices && out.choices[0] && out.choices[0].message) answer = out.choices[0].message.content || '';
+    if (!answer) return json({ answer: 'DEBUG: empty answer. Raw reply: ' + JSON.stringify(out).slice(0, 300) });
     return json({ answer: String(answer).trim() });
   } catch (e) {
-    return json({ answer: 'The chatbot is busy right now. Please try again in a minute.' });
+    return json({ answer: 'DEBUG ERROR: ' + String(e && e.message ? e.message : e).slice(0, 300) });
   }
 }
 
