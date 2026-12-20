@@ -3,105 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f172a">
-<title>India Daily News</title>
+<meta name="theme-color" content="#0b1026">
+<title>India Daily News Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b1026;
+    --panel: #111936;
+    --line: #2a3566;
+    --gold: #f5c04a;
+    --gold2: #d9962b;
+    --blue: #6a7cff;
+    --text: #e9ecfa;
+    --muted: #8f9ac4;
+  }
   body {
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    background: #0b1020;
-    color: #e8ecf6;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1a2352 0%, var(--bg) 55%);
+    color: var(--text);
     min-height: 100vh;
   }
-  .tricolor { height: 6px; background: linear-gradient(90deg, #ff9933 0 33.3%, #ffffff 33.3% 66.6%, #138808 66.6% 100%); }
-  header {
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #be185d 100%);
-    padding: 22px 18px 20px;
-    text-align: center;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
-  }
-  header h1 { font-size: 28px; letter-spacing: 0.5px; font-weight: 800; }
-  header h1 span { color: #ffb347; }
-  header p { font-size: 13px; color: #d6d9f5; margin-top: 6px; }
-  .live { display: inline-block; margin-top: 10px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; letter-spacing: 1px; }
-  .live::before { content: ''; display: inline-block; width: 7px; height: 7px; background: #fff; border-radius: 50%; margin-right: 6px; animation: blink 1.2s infinite; }
-  @keyframes blink { 50% { opacity: 0.2; } }
-  .ticker { background: #111a35; border-bottom: 1px solid #243056; overflow: hidden; white-space: nowrap; padding: 9px 0; font-size: 14px; }
-  .ticker .track { display: inline-block; padding-left: 100%; animation: scroll 60s linear infinite; }
-  .ticker .track span { margin-right: 48px; color: #ffd27a; }
-  .ticker .track span b { color: #ef4444; margin-right: 8px; }
-  @keyframes scroll { to { transform: translateX(-100%); } }
-  .bar { max-width: 960px; margin: 16px auto 0; padding: 0 14px; display: flex; gap: 8px; overflow-x: auto; }
-  .bar::-webkit-scrollbar { display: none; }
-  .bar button {
-    border: 0; background: #1a2347; color: #cfd6f4; padding: 9px 16px; border-radius: 22px;
-    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: transform 0.15s;
-  }
-  .bar button:active { transform: scale(0.95); }
-  .bar button.active { background: linear-gradient(135deg, #ff9933, #ef4444); color: #fff; box-shadow: 0 4px 14px rgba(239,68,68,0.4); }
-  main { max-width: 960px; margin: 16px auto; padding: 0 14px 50px; display: grid; gap: 14px; grid-template-columns: 1fr; }
-  @media (min-width: 720px) { main { grid-template-columns: 1fr 1fr; } .card.first { grid-column: 1 / -1; } }
-  .card {
-    background: linear-gradient(160deg, #141c3a, #101730);
-    border: 1px solid #243056;
-    border-left: 5px solid var(--c, #ff9933);
-    border-radius: 12px;
-    padding: 16px;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
-  .card.first { background: linear-gradient(135deg, #2a1f5c, #4a1d4e); }
-  .card.first a { font-size: 22px; }
-  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; color: #0b1020; background: var(--c, #ff9933); margin-bottom: 8px; letter-spacing: 0.5px; text-transform: uppercase; }
-  .card a { color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; line-height: 1.35; display: block; }
-  .card a:hover { color: #ffd27a; }
-  .desc { font-size: 14px; color: #b5bddb; margin-top: 8px; line-height: 1.5; }
-  .meta { font-size: 12px; color: #8791b8; margin-top: 10px; }
-  .msg { text-align: center; padding: 50px 10px; color: #9aa4cc; grid-column: 1 / -1; }
-  footer { text-align: center; color: #6c76a0; font-size: 12px; padding: 0 0 30px; }
+  h1, h2, h3, .serif { font-family: 'Lora', Georgia, serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 14px 60px; }
+
+  .welcome { display: flex; align-items: center; gap: 10px; padding: 14px 0; color: var(--muted); font-size: 14px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #e0662a); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+  .top { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .top { grid-template-columns: 220px 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+
+  .streak { text-align: center; }
+  .streak .label { font-size: 13px; font-weight: 700; }
+  .streak .sub { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .flame { font-size: 40px; }
+  .streak .num { font-size: 34px; font-weight: 700; font-family: 'Lora', serif; }
+  .streak .cap { font-size: 11px; color: var(--muted); }
+
+  .feature h2 { font-size: 20px; line-height: 1.3; }
+  .feature .src { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .feature p { font-size: 14px; color: #b9c1e6; margin: 10px 0 14px; line-height: 1.5; }
+  .gold-btn { display: inline-block; background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #2a1a00; font-weight: 700; padding: 10px 20px; border-radius: 22px; text-decoration: none; font-size: 14px; border: 0; cursor: pointer; }
+
+  .level { margin-top: 16px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .level { grid-template-columns: 1fr 1fr; } }
+  .xpline { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+  .bar { height: 10px; background: #0a1030; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; background: linear-gradient(90deg, var(--blue), #a5b0ff); border-radius: 6px; transition: width 0.5s; }
+  .fill.gold { background: linear-gradient(90deg, var(--gold2), var(--gold)); }
+
+  .tools { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tools input { flex: 1; min-width: 160px; background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 11px 14px; border-radius: 22px; font-size: 14px; font-family: inherit; outline: none; }
+  .tools input:focus { border-color: var(--gold); }
+  .tab { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 10px 16px; border-radius: 22px; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .tab.active { background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #2a1a00; border-color: var(--gold); font-weight: 700; }
+
+  .section-title { margin: 22px 0 10px; font-size: 18px; }
+  .chapters { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .chapters { grid-template-columns: repeat(3, 1fr); } }
+  .chap { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; cursor: pointer; text-align: left; color: var(--text); font-family: inherit; }
+  .chap.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .chap .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+  .chap .name { font-family: 'Lora', serif; font-weight: 700; }
+  .chap .count { color: var(--muted); font-size: 12px; }
+
+  .stories { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 8px; }
+  @media (min-width: 720px) { .stories { grid-template-columns: 1fr 1fr; } }
+  .story { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; position: relative; }
+  .story.read { opacity: 0.6; }
+  .story .tag { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+  .story a { display: block; color: var(--text); text-decoration: none; font-family: 'Lora', serif; font-weight: 700; font-size: 17px; line-height: 1.35; margin: 6px 0; }
+  .story a:hover { color: var(--gold); }
+  .story .desc { font-size: 13px; color: #aab3da; line-height: 1.5; }
+  .story .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .save { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 14px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .save.on { background: var(--gold); color: #2a1a00; border-color: var(--gold); font-weight: 700; }
+  .msg { text-align: center; padding: 40px 10px; color: var(--muted); grid-column: 1 / -1; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--gold); color: #2a1a00; font-weight: 700; padding: 10px 18px; border-radius: 22px; font-size: 14px; transition: transform 0.3s; z-index: 50; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
 </style>
 </head>
 <body>
-<div class="tricolor"></div>
-<header>
-  <h1>India <span>Daily</span> News</h1>
-  <p id="date"></p>
-  <div class="live">LIVE UPDATES</div>
-</header>
-<div class="ticker" id="ticker" style="display:none"><div class="track" id="track"></div></div>
-<div class="bar" id="bar"></div>
-<main id="list"><div class="msg">Loading the latest news...</div></main>
-<footer>Headlines from leading Indian news sources. Tap a story to read it on the publisher's site.</footer>
+<div class="wrap">
+  <div class="welcome"><div class="avatar">&#128240;</div><div id="hello"></div></div>
+
+  <div class="top">
+    <div class="panel streak">
+      <div class="label">Read today's news</div>
+      <div class="sub" id="streakSub">Start a new streak</div>
+      <div class="flame">&#128293;</div>
+      <div class="num" id="streakNum">0</div>
+      <div class="cap">Current streak (days)</div>
+    </div>
+    <div class="panel feature" id="feature">
+      <div class="src">Today's top story</div>
+      <h2>Loading the latest news...</h2>
+    </div>
+  </div>
+
+  <div class="level">
+    <div class="panel">
+      <div class="xpline"><span id="lvl">Level 1</span><span id="xpTxt">0 / 50 XP</span></div>
+      <div class="bar"><div class="fill gold" id="xpFill" style="width:0%"></div></div>
+    </div>
+    <div class="panel">
+      <div class="xpline"><span>Today's reading goal</span><span id="goalTxt">0 / 5 stories</span></div>
+      <div class="bar"><div class="fill" id="goalFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search headlines...">
+    <button class="tab active" id="tabAll">All news</button>
+    <button class="tab" id="tabSaved">Saved</button>
+  </div>
+
+  <h3 class="section-title">Chapters</h3>
+  <div class="chapters" id="chapters"></div>
+
+  <h3 class="section-title" id="listTitle">Latest stories</h3>
+  <div class="stories" id="list"><div class="msg">Loading...</div></div>
+
+  <footer>Headlines from leading Indian news sources. Tap a story to read it on the publisher's site.</footer>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
   var allItems = [];
   var current = 'All';
-  var colors = {
-    'The Hindu': '#38bdf8',
-    'NDTV': '#ef4444',
-    'Times of India': '#facc15',
-    'Indian Express': '#fb923c',
-    'Hindustan Times': '#a78bfa'
-  };
+  var view = 'all';
+  var query = '';
+  var GOAL = 5;
 
-  document.getElementById('date').textContent = new Date().toLocaleDateString('en-IN', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-  });
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  var state = load('indiaNewsState', { xp: 0, readLinks: {}, saved: {}, streak: 0, lastDay: '', todayDay: '', todayCount: 0 });
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function yesterday() {
+    var d = new Date(Date.now() - 86400000);
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  if (state.todayDay !== today()) { state.todayDay = today(); state.todayCount = 0; }
+  if (state.lastDay && state.lastDay !== today() && state.lastDay !== yesterday()) { state.streak = 0; }
 
   function escapeHtml(s) {
     return String(s || '').replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
-  function safeUrl(u) {
-    return /^https?:\/\//i.test(u) ? u : '#';
-  }
-
-  function colorFor(name) {
-    return colors[name] || '#34d399';
-  }
-
+  function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
   function timeAgo(iso) {
     var t = new Date(iso).getTime();
     if (isNaN(t)) return '';
@@ -112,54 +176,152 @@
     if (hrs < 24) return hrs + ' hr ago';
     return Math.floor(hrs / 24) + ' day ago';
   }
+  function toast(t) {
+    var el = document.getElementById('toast');
+    el.textContent = t;
+    el.className = 'toast show';
+    setTimeout(function () { el.className = 'toast'; }, 1800);
+  }
 
-  function drawBar(sources) {
-    var bar = document.getElementById('bar');
-    bar.innerHTML = '';
-    ['All'].concat(sources).forEach(function (name) {
+  function greeting() {
+    var h = new Date().getHours();
+    var g = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+    var d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('hello').textContent = g + '! Here is your news for ' + d + '.';
+  }
+
+  function levelInfo() {
+    var lvl = 1, need = 50, xp = state.xp;
+    while (xp >= need) { xp -= need; lvl++; need = 50 + (lvl - 1) * 25; }
+    return { lvl: lvl, xp: xp, need: need };
+  }
+
+  function drawStats() {
+    var li = levelInfo();
+    document.getElementById('lvl').textContent = 'Level ' + li.lvl;
+    document.getElementById('xpTxt').textContent = li.xp + ' / ' + li.need + ' XP';
+    document.getElementById('xpFill').style.width = Math.round(li.xp / li.need * 100) + '%';
+    document.getElementById('streakNum').textContent = state.streak;
+    document.getElementById('streakSub').textContent = state.lastDay === today() ? 'Streak alive today!' : 'Read a story to start';
+    var c = Math.min(state.todayCount, GOAL);
+    document.getElementById('goalTxt').textContent = c + ' / ' + GOAL + ' stories';
+    document.getElementById('goalFill').style.width = Math.round(c / GOAL * 100) + '%';
+  }
+
+  function markRead(link) {
+    if (state.readLinks[link]) return;
+    state.readLinks[link] = 1;
+    state.xp += 10;
+    state.todayCount++;
+    if (state.lastDay !== today()) {
+      state.streak = (state.lastDay === yesterday()) ? state.streak + 1 : 1;
+      state.lastDay = today();
+    }
+    save('indiaNewsState', state);
+    drawStats();
+    drawChapters();
+    toast('+10 XP');
+  }
+
+  function sourceList() {
+    var s = [];
+    allItems.forEach(function (i) { if (s.indexOf(i.source) === -1) s.push(i.source); });
+    return s;
+  }
+
+  function drawChapters() {
+    var box = document.getElementById('chapters');
+    var names = ['All'].concat(sourceList());
+    box.innerHTML = '';
+    names.forEach(function (name, idx) {
+      var items = name === 'All' ? allItems : allItems.filter(function (i) { return i.source === name; });
+      var read = items.filter(function (i) { return state.readLinks[i.link]; }).length;
+      var pct = items.length ? Math.round(read / items.length * 100) : 0;
       var b = document.createElement('button');
-      b.textContent = name;
-      if (name === current) b.className = 'active';
-      b.onclick = function () { current = name; drawBar(sources); drawList(); };
-      bar.appendChild(b);
+      b.className = 'chap' + (name === current ? ' active' : '');
+      b.innerHTML = '<div class="row"><span class="name">' + (idx + 1) + '. ' + escapeHtml(name) + '</span><span class="count">' + read + ' / ' + items.length + '</span></div>' +
+        '<div class="bar"><div class="fill" style="width:' + pct + '%"></div></div>';
+      b.onclick = function () { current = name; drawChapters(); drawList(); };
+      box.appendChild(b);
     });
   }
 
-  function drawTicker() {
-    var top = allItems.slice(0, 8);
-    if (!top.length) return;
-    document.getElementById('track').innerHTML = top.map(function (i) {
-      return '<span><b>BREAKING</b>' + escapeHtml(i.title) + '</span>';
-    }).join('');
-    document.getElementById('ticker').style.display = 'block';
+  function drawFeature() {
+    var f = allItems[0];
+    var box = document.getElementById('feature');
+    if (!f) { box.innerHTML = '<div class="src">Today\'s top story</div><h2>No news right now</h2>'; return; }
+    box.innerHTML = '<div class="src">Today\'s top story &middot; ' + escapeHtml(f.source) + '</div>' +
+      '<h2>' + escapeHtml(f.title) + '</h2>' +
+      (f.description ? '<p>' + escapeHtml(f.description) + '</p>' : '<p></p>') +
+      '<a class="gold-btn" id="featBtn" href="' + escapeHtml(safeUrl(f.link)) + '" target="_blank" rel="noopener noreferrer">Read Now</a>';
+    document.getElementById('featBtn').addEventListener('click', function () { markRead(f.link); });
+  }
+
+  function visibleItems() {
+    var items = allItems;
+    if (view === 'saved') items = allItems.filter(function (i) { return state.saved[i.link]; });
+    else if (current !== 'All') items = items.filter(function (i) { return i.source === current; });
+    if (query) {
+      var q = query.toLowerCase();
+      items = items.filter(function (i) { return (i.title + ' ' + i.description).toLowerCase().indexOf(q) !== -1; });
+    }
+    return items;
   }
 
   function drawList() {
     var list = document.getElementById('list');
-    var items = current === 'All' ? allItems : allItems.filter(function (i) { return i.source === current; });
-    if (!items.length) { list.innerHTML = '<div class="msg">No news found.</div>'; return; }
-    list.innerHTML = items.map(function (i, idx) {
-      return '<div class="card' + (idx === 0 ? ' first' : '') + '" style="--c:' + colorFor(i.source) + '">' +
-        '<span class="tag">' + escapeHtml(i.source) + '</span>' +
+    document.getElementById('listTitle').textContent = view === 'saved' ? 'Saved stories' : (current === 'All' ? 'Latest stories' : current);
+    var items = visibleItems();
+    if (!items.length) {
+      list.innerHTML = '<div class="msg">' + (view === 'saved' ? 'Nothing saved yet. Tap Save on any story.' : 'No stories found.') + '</div>';
+      return;
+    }
+    list.innerHTML = '';
+    items.forEach(function (i) {
+      var d = document.createElement('div');
+      d.className = 'story' + (state.readLinks[i.link] ? ' read' : '');
+      d.innerHTML = '<div class="tag">' + escapeHtml(i.source) + '</div>' +
         '<a href="' + escapeHtml(safeUrl(i.link)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(i.title) + '</a>' +
         (i.description ? '<div class="desc">' + escapeHtml(i.description) + '</div>' : '') +
-        '<div class="meta">' + (i.date ? timeAgo(i.date) : '') + '</div>' +
-        '</div>';
-    }).join('');
+        '<div class="foot"><span>' + (i.date ? timeAgo(i.date) : '') + '</span><button class="save' + (state.saved[i.link] ? ' on' : '') + '">' + (state.saved[i.link] ? 'Saved' : 'Save') + '</button></div>';
+      d.querySelector('a').addEventListener('click', function () { markRead(i.link); setTimeout(drawList, 50); });
+      d.querySelector('.save').addEventListener('click', function () {
+        if (state.saved[i.link]) delete state.saved[i.link]; else state.saved[i.link] = 1;
+        save('indiaNewsState', state);
+        drawList();
+      });
+      list.appendChild(d);
+    });
   }
 
+  document.getElementById('search').addEventListener('input', function (e) { query = e.target.value.trim(); drawList(); });
+  document.getElementById('tabAll').addEventListener('click', function () {
+    view = 'all';
+    this.className = 'tab active';
+    document.getElementById('tabSaved').className = 'tab';
+    drawList();
+  });
+  document.getElementById('tabSaved').addEventListener('click', function () {
+    view = 'saved';
+    this.className = 'tab active';
+    document.getElementById('tabAll').className = 'tab';
+    drawList();
+  });
+
+  greeting();
+  drawStats();
+
   fetch('/api/news')
-    .then(function (r) { if (!r.ok) throw new Error('bad response'); return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
     .then(function (data) {
       allItems = data.items || [];
-      var sources = [];
-      allItems.forEach(function (i) { if (sources.indexOf(i.source) === -1) sources.push(i.source); });
-      drawBar(sources);
-      drawTicker();
+      drawFeature();
+      drawChapters();
       drawList();
     })
     .catch(function () {
       document.getElementById('list').innerHTML = '<div class="msg">Could not load news. Please refresh in a minute.</div>';
+      document.getElementById('feature').innerHTML = '<div class="src">Today\'s top story</div><h2>Could not load news</h2>';
     });
 </script>
 </body>
