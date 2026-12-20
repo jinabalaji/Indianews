@@ -3,37 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
 <title>India Daily News</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #1a1a1a; }
-  header { background: #b30000; color: #fff; padding: 16px 20px; position: sticky; top: 0; z-index: 10; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 13px; opacity: 0.9; margin-top: 4px; }
-  .bar { max-width: 900px; margin: 14px auto 0; padding: 0 14px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .bar button { border: 1px solid #b30000; background: #fff; color: #b30000; padding: 8px 14px; border-radius: 20px; font-size: 14px; cursor: pointer; }
-  .bar button.active { background: #b30000; color: #fff; }
-  main { max-width: 900px; margin: 14px auto; padding: 0 14px 40px; }
-  .card { background: #fff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .card a { color: #111; text-decoration: none; font-size: 18px; font-weight: bold; line-height: 1.35; }
-  .card a:hover { color: #b30000; }
-  .meta { font-size: 12px; color: #666; margin-top: 6px; }
-  .desc { font-size: 14px; color: #333; margin-top: 8px; line-height: 1.45; }
-  .msg { text-align: center; padding: 40px 10px; color: #555; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #0b1020;
+    color: #e8ecf6;
+    min-height: 100vh;
+  }
+  .tricolor { height: 6px; background: linear-gradient(90deg, #ff9933 0 33.3%, #ffffff 33.3% 66.6%, #138808 66.6% 100%); }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #be185d 100%);
+    padding: 22px 18px 20px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  }
+  header h1 { font-size: 28px; letter-spacing: 0.5px; font-weight: 800; }
+  header h1 span { color: #ffb347; }
+  header p { font-size: 13px; color: #d6d9f5; margin-top: 6px; }
+  .live { display: inline-block; margin-top: 10px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; letter-spacing: 1px; }
+  .live::before { content: ''; display: inline-block; width: 7px; height: 7px; background: #fff; border-radius: 50%; margin-right: 6px; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+  .ticker { background: #111a35; border-bottom: 1px solid #243056; overflow: hidden; white-space: nowrap; padding: 9px 0; font-size: 14px; }
+  .ticker .track { display: inline-block; padding-left: 100%; animation: scroll 60s linear infinite; }
+  .ticker .track span { margin-right: 48px; color: #ffd27a; }
+  .ticker .track span b { color: #ef4444; margin-right: 8px; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+  .bar { max-width: 960px; margin: 16px auto 0; padding: 0 14px; display: flex; gap: 8px; overflow-x: auto; }
+  .bar::-webkit-scrollbar { display: none; }
+  .bar button {
+    border: 0; background: #1a2347; color: #cfd6f4; padding: 9px 16px; border-radius: 22px;
+    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: transform 0.15s;
+  }
+  .bar button:active { transform: scale(0.95); }
+  .bar button.active { background: linear-gradient(135deg, #ff9933, #ef4444); color: #fff; box-shadow: 0 4px 14px rgba(239,68,68,0.4); }
+  main { max-width: 960px; margin: 16px auto; padding: 0 14px 50px; display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { main { grid-template-columns: 1fr 1fr; } .card.first { grid-column: 1 / -1; } }
+  .card {
+    background: linear-gradient(160deg, #141c3a, #101730);
+    border: 1px solid #243056;
+    border-left: 5px solid var(--c, #ff9933);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
+  .card.first { background: linear-gradient(135deg, #2a1f5c, #4a1d4e); }
+  .card.first a { font-size: 22px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; color: #0b1020; background: var(--c, #ff9933); margin-bottom: 8px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .card a { color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; line-height: 1.35; display: block; }
+  .card a:hover { color: #ffd27a; }
+  .desc { font-size: 14px; color: #b5bddb; margin-top: 8px; line-height: 1.5; }
+  .meta { font-size: 12px; color: #8791b8; margin-top: 10px; }
+  .msg { text-align: center; padding: 50px 10px; color: #9aa4cc; grid-column: 1 / -1; }
+  footer { text-align: center; color: #6c76a0; font-size: 12px; padding: 0 0 30px; }
 </style>
 </head>
 <body>
+<div class="tricolor"></div>
 <header>
-  <h1>India Daily News</h1>
+  <h1>India <span>Daily</span> News</h1>
   <p id="date"></p>
+  <div class="live">LIVE UPDATES</div>
 </header>
-
+<div class="ticker" id="ticker" style="display:none"><div class="track" id="track"></div></div>
 <div class="bar" id="bar"></div>
-<main id="list"><div class="msg">Loading news...</div></main>
+<main id="list"><div class="msg">Loading the latest news...</div></main>
+<footer>Headlines from leading Indian news sources. Tap a story to read it on the publisher's site.</footer>
 
 <script>
   var allItems = [];
   var current = 'All';
+  var colors = {
+    'The Hindu': '#38bdf8',
+    'NDTV': '#ef4444',
+    'Times of India': '#facc15',
+    'Indian Express': '#fb923c',
+    'Hindustan Times': '#a78bfa'
+  };
 
   document.getElementById('date').textContent = new Date().toLocaleDateString('en-IN', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
@@ -47,6 +96,10 @@
 
   function safeUrl(u) {
     return /^https?:\/\//i.test(u) ? u : '#';
+  }
+
+  function colorFor(name) {
+    return colors[name] || '#34d399';
   }
 
   function timeAgo(iso) {
@@ -72,15 +125,25 @@
     });
   }
 
+  function drawTicker() {
+    var top = allItems.slice(0, 8);
+    if (!top.length) return;
+    document.getElementById('track').innerHTML = top.map(function (i) {
+      return '<span><b>BREAKING</b>' + escapeHtml(i.title) + '</span>';
+    }).join('');
+    document.getElementById('ticker').style.display = 'block';
+  }
+
   function drawList() {
     var list = document.getElementById('list');
     var items = current === 'All' ? allItems : allItems.filter(function (i) { return i.source === current; });
     if (!items.length) { list.innerHTML = '<div class="msg">No news found.</div>'; return; }
-    list.innerHTML = items.map(function (i) {
-      return '<div class="card">' +
+    list.innerHTML = items.map(function (i, idx) {
+      return '<div class="card' + (idx === 0 ? ' first' : '') + '" style="--c:' + colorFor(i.source) + '">' +
+        '<span class="tag">' + escapeHtml(i.source) + '</span>' +
         '<a href="' + escapeHtml(safeUrl(i.link)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(i.title) + '</a>' +
-        '<div class="meta">' + escapeHtml(i.source) + (i.date ? ' &middot; ' + timeAgo(i.date) : '') + '</div>' +
         (i.description ? '<div class="desc">' + escapeHtml(i.description) + '</div>' : '') +
+        '<div class="meta">' + (i.date ? timeAgo(i.date) : '') + '</div>' +
         '</div>';
     }).join('');
   }
@@ -92,6 +155,7 @@
       var sources = [];
       allItems.forEach(function (i) { if (sources.indexOf(i.source) === -1) sources.push(i.source); });
       drawBar(sources);
+      drawTicker();
       drawList();
     })
     .catch(function () {
